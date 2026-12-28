@@ -9,7 +9,7 @@ description = "Single-Input-Reasoning: one LLM call, full action graph execution
 readme = "README.md"
 license = "AGPL-3.0-or-later"
 requires-python = ">=3.10"
-authors = [{ name = "Tommaso G. Bredariol", email = "tommasobredariol@gmail.com" }]
+authors = [{ name = "tictacguy" }]
 keywords = ["llm", "reasoning", "agent", "dag", "single-shot", "action-graph", "evolutionary-memory"]
 classifiers = [
     "Development Status :: 3 - Alpha",
