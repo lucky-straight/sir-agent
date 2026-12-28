@@ -17,7 +17,7 @@ A project owner on PyPI adds the GitHub publisher, under *sir-agent → Settings
 
 | Field | Value |
 |---|---|
-| Owner | `tictacguy` |
+| Owner | `lucky-straight` |
 | Repository name | `SIRAgent` |
 | Workflow name | `release.yml` |
 | Environment name | `pypi` |

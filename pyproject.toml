@@ -9,7 +9,7 @@ description = "Single-Input-Reasoning: one LLM call, full action graph execution
 readme = "README.md"
 license = "AGPL-3.0-or-later"
 requires-python = ">=3.10"
-authors = [{ name = "tictacguy" }]
+authors = [{ name = "lucky-straight" }]
 keywords = ["llm", "reasoning", "agent", "dag", "single-shot", "action-graph", "evolutionary-memory"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -31,9 +31,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://tictacguy.github.io/SIRAgent/"
-Repository = "https://github.com/tictacguy/SIRAgent"
-Issues = "https://github.com/tictacguy/SIRAgent/issues"
+Homepage = "https://lucky-straight.github.io/sir-agent/"
+Repository = "https://github.com/lucky-straight/sir-agent"
+Issues = "https://github.com/lucky-straight/sir-agent/issues"
 
 [project.optional-dependencies]
 ollama = ["ollama>=0.4"]

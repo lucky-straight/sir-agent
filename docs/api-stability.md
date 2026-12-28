@@ -1,6 +1,6 @@
 # API stability
 
-This page says what counts as the public API of `sir-agent`, how version numbers change, and how deprecations work. Changes to the public API are always listed in the [changelog](https://github.com/tictacguy/SIRAgent/blob/main/CHANGELOG.md).
+This page says what counts as the public API of `sir-agent`, how version numbers change, and how deprecations work. Changes to the public API are always listed in the [changelog](https://github.com/lucky-straight/sir-agent/blob/main/CHANGELOG.md).
 
 ## Public API
 

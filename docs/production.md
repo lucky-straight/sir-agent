@@ -47,5 +47,5 @@ Points to check before SIR runs unattended or for other people. Each one links t
 
 ## Before each release of your service
 
-- [ ] Pin `sir-agent` to an exact version, and read the [changelog](https://github.com/tictacguy/SIRAgent/blob/main/CHANGELOG.md) before upgrading. Until 1.0, any 0.0.x release can change the API; see [API stability](api-stability.md).
-- [ ] Run your tests with a scripted provider and `deterministic=True`, so they do not depend on a model or on timing. The [examples](https://github.com/tictacguy/SIRAgent/tree/main/examples) show the scripted provider.
+- [ ] Pin `sir-agent` to an exact version, and read the [changelog](https://github.com/lucky-straight/sir-agent/blob/main/CHANGELOG.md) before upgrading. Until 1.0, any 0.0.x release can change the API; see [API stability](api-stability.md).
+- [ ] Run your tests with a scripted provider and `deterministic=True`, so they do not depend on a model or on timing. The [examples](https://github.com/lucky-straight/sir-agent/tree/main/examples) show the scripted provider.

@@ -2,8 +2,8 @@
 # MkDocs adds the guides and the API reference next to it. Build with
 #   pip install -e '.[docs]' && mkdocs build --strict
 site_name: SIR-Agent documentation
-site_url: https://tictacguy.github.io/SIRAgent/
-repo_url: https://github.com/tictacguy/SIRAgent
+site_url: https://lucky-straight.github.io/sir-agent/
+repo_url: https://github.com/lucky-straight/sir-agent
 edit_uri: ""
 docs_dir: docs
 site_dir: site
@@ -12,7 +12,7 @@ theme:
   navigation_depth: 3
 
 nav:
-  - Home: https://tictacguy.github.io/SIRAgent/
+  - Home: https://lucky-straight.github.io/sir-agent/
   - Guides:
       - Production checklist: production.md
       - API stability: api-stability.md
