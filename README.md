@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/tictacguy/SIRAgent/main/docs/static/logo.png" alt="SIR Logo" width="200">
+  <img src="https://raw.githubusercontent.com/lucky-straight/sir-agent/main/docs/static/logo.png" alt="SIR Logo" width="200">
 </p>
 
 <h1 align="center">SIR: Single-Input-Reasoning</h1>
@@ -12,14 +12,14 @@
   <a href="https://pypi.org/project/sir-agent/"><img src="https://img.shields.io/pypi/v/sir-agent" alt="PyPI"></a>
   <a href="https://pypi.org/project/sir-agent/"><img src="https://img.shields.io/pypi/pyversions/sir-agent" alt="Python"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue.svg" alt="License"></a>
-  <a href="https://tictacguy.github.io/SIRAgent/"><img src="https://img.shields.io/badge/website-tictacguy.github.io%2FSIRAgent-informational" alt="Website"></a>
+  <a href="https://lucky-straight.github.io/sir-agent/"><img src="https://img.shields.io/badge/website-lucky-straight.github.io%2FSIRAgent-informational" alt="Website"></a>
 </p>
 
 ---
 
 SIR is a Python SDK that delegates complex multi-step tasks to an LLM with a **single inference call**. The LLM produces an entire **Directed Acyclic Graph (DAG)** of actions in one shot. SIR then executes it locally with parallelism, fan-out, retry, conditional branching and DAG branching. Each step starts as soon as the steps it depends on have finished.
 
-🌐 Visit the [SIR website](https://tictacguy.github.io/SIRAgent/) for a clear and easy introduction.
+🌐 Visit the [SIR website](https://lucky-straight.github.io/sir-agent/) for a clear and easy introduction.
 
 ## Table of Contents
 
@@ -94,7 +94,7 @@ Requires Python 3.10+. Quote the extras as shown, otherwise shells like zsh trea
 To try changes on `main` that are not on PyPI yet, install straight from the repository:
 
 ```bash
-pip install 'sir-agent @ git+https://github.com/tictacguy/SIRAgent'
+pip install 'sir-agent @ git+https://github.com/lucky-straight/sir-agent'
 ```
 
 ## Quick Start
@@ -127,9 +127,9 @@ print(result.final_result)
 
 One LLM call. Full DAG. Parallel execution. Result.
 
-The [examples/](https://github.com/tictacguy/SIRAgent/tree/main/examples) folder has small scripts that run offline, with a provider that replays a fixed plan: [basic.py](https://github.com/tictacguy/SIRAgent/blob/main/examples/basic.py) (parallel steps and a join), [memory.py](https://github.com/tictacguy/SIRAgent/blob/main/examples/memory.py) (evolutionary memory), [federation.py](https://github.com/tictacguy/SIRAgent/blob/main/examples/federation.py) (delegating to other agents), [compiled.py](https://github.com/tictacguy/SIRAgent/blob/main/examples/compiled.py) (compile once, run without LLM calls), [approval.py](https://github.com/tictacguy/SIRAgent/blob/main/examples/approval.py) (tools that need approval before they run) and [mcp_notes.py](https://github.com/tictacguy/SIRAgent/blob/main/examples/mcp_notes.py) (tools from a local MCP server, needs the `mcp` extra). Run one with `python examples/basic.py`. CI runs all of them.
+The [examples/](https://github.com/lucky-straight/sir-agent/tree/main/examples) folder has small scripts that run offline, with a provider that replays a fixed plan: [basic.py](https://github.com/lucky-straight/sir-agent/blob/main/examples/basic.py) (parallel steps and a join), [memory.py](https://github.com/lucky-straight/sir-agent/blob/main/examples/memory.py) (evolutionary memory), [federation.py](https://github.com/lucky-straight/sir-agent/blob/main/examples/federation.py) (delegating to other agents), [compiled.py](https://github.com/lucky-straight/sir-agent/blob/main/examples/compiled.py) (compile once, run without LLM calls), [approval.py](https://github.com/lucky-straight/sir-agent/blob/main/examples/approval.py) (tools that need approval before they run) and [mcp_notes.py](https://github.com/lucky-straight/sir-agent/blob/main/examples/mcp_notes.py) (tools from a local MCP server, needs the `mcp` extra). Run one with `python examples/basic.py`. CI runs all of them.
 
-The [API reference](https://tictacguy.github.io/SIRAgent/reference/sir/) and a [production checklist](https://tictacguy.github.io/SIRAgent/production/) (limits, logging, tool design, secrets, memory) are on the documentation site.
+The [API reference](https://lucky-straight.github.io/sir-agent/reference/sir/) and a [production checklist](https://lucky-straight.github.io/sir-agent/production/) (limits, logging, tool design, secrets, memory) are on the documentation site.
 
 ## How It Works
 
@@ -156,7 +156,7 @@ These are early, small measurements. Each approach ran once on each of 5 tasks, 
 ### Overview: LLM calls, tokens and time
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/tictacguy/SIRAgent/main/docs/static/plots/benchmark_overview.png" alt="Benchmark Overview" width="100%">
+  <img src="https://raw.githubusercontent.com/lucky-straight/sir-agent/main/docs/static/plots/benchmark_overview.png" alt="Benchmark Overview" width="100%">
 </p>
 
 ### SIR vs Chain-of-Tools
@@ -164,7 +164,7 @@ These are early, small measurements. Each approach ran once on each of 5 tasks, 
 Chain-of-Tools follows a fixed pipeline that the LLM is told to run. SIR plans the graph itself, so it can leave out tools the task does not need.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/tictacguy/SIRAgent/main/docs/static/plots/sir_vs_chain.png" alt="SIR vs Chain-of-Tools" width="100%">
+  <img src="https://raw.githubusercontent.com/lucky-straight/sir-agent/main/docs/static/plots/sir_vs_chain.png" alt="SIR vs Chain-of-Tools" width="100%">
 </p>
 
 Totals over the same 5 tasks (L1: 2 tools, L5: 11 parallel steps), one run each:
@@ -366,7 +366,7 @@ def approve(request: ToolApprovalRequest) -> bool:
 sir = SIR(provider=provider, approve=approve)
 ```
 
-The callback may be async. It is called once per call: each `foreach` item and each alternative is approved on its own, and parallel steps can ask at the same time, so a callback that prompts a person should take one request at a time. The arguments in the request come from the model and from other tools, so treat them as untrusted input. `run_compiled` takes the same `approve` argument. `sir replay` needs no approval, because it answers from the recording and runs no tool. The CLI commands `sir run` and `sir run-compiled` have no approval prompt yet, so they deny every call of a dangerous tool. Each decision is logged as a `tool.approved` or `tool.denied` event with the tool name and step id, without the arguments. See [examples/approval.py](https://github.com/tictacguy/SIRAgent/blob/main/examples/approval.py).
+The callback may be async. It is called once per call: each `foreach` item and each alternative is approved on its own, and parallel steps can ask at the same time, so a callback that prompts a person should take one request at a time. The arguments in the request come from the model and from other tools, so treat them as untrusted input. `run_compiled` takes the same `approve` argument. `sir replay` needs no approval, because it answers from the recording and runs no tool. The CLI commands `sir run` and `sir run-compiled` have no approval prompt yet, so they deny every call of a dangerous tool. Each decision is logged as a `tool.approved` or `tool.denied` event with the tool name and step id, without the arguments. See [examples/approval.py](https://github.com/lucky-straight/sir-agent/blob/main/examples/approval.py).
 
 ### Tools from MCP Servers
 With the `mcp` extra, SIR can use the tools of a local [MCP](https://modelcontextprotocol.io) server. `mcp_tools` starts the server as a child process, without a shell, talks to it over stdin and stdout, and gives you the tools you allow by name as ordinary SIR tools:
@@ -389,7 +389,7 @@ The defaults assume the server may be careless or hostile:
 - Arguments are checked against the tool's input schema before the call. Results longer than `max_output_chars` (100,000) are cut, and descriptions are cut to 300 characters before they reach the planning prompt.
 - An error reported by the server, or a request from the server for user input, fails the step with `MCPToolError`.
 
-Tool descriptions and results still come from the server and reach the model, so treat them as untrusted text, as with any other tool output. Only stdio servers are supported; remote (HTTP) servers are not. The server is stopped when the `async with` block ends. See [examples/mcp_notes.py](https://github.com/tictacguy/SIRAgent/blob/main/examples/mcp_notes.py).
+Tool descriptions and results still come from the server and reach the model, so treat them as untrusted text, as with any other tool output. Only stdio servers are supported; remote (HTTP) servers are not. The server is stopped when the `async with` block ends. See [examples/mcp_notes.py](https://github.com/lucky-straight/sir-agent/blob/main/examples/mcp_notes.py).
 
 ## Cross-Agent DAG Federation
 
@@ -711,10 +711,10 @@ The dashboard listens on `127.0.0.1:7437` and prints a link with a one-time acce
 - **Raw LLM output** -- view the exact JSON the LLM produced for debugging.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/tictacguy/SIRAgent/main/docs/static/playground.png" alt="SIR DAG Example" width="100%">
+  <img src="https://raw.githubusercontent.com/lucky-straight/sir-agent/main/docs/static/playground.png" alt="SIR DAG Example" width="100%">
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/tictacguy/SIRAgent/main/docs/static/evolution.png" alt="SIR DAG Example" width="100%">
+  <img src="https://raw.githubusercontent.com/lucky-straight/sir-agent/main/docs/static/evolution.png" alt="SIR DAG Example" width="100%">
 </p>
 
 ### Environment Variables
@@ -776,10 +776,10 @@ Then enter `tools.py` in the Tools file field.
 The following diagram shows an example of a DAG generated by SIR from a single LLM call. Each node represents a tool invocation, and edges represent data dependencies between steps.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/tictacguy/SIRAgent/main/docs/static/dag.png" alt="SIR DAG Example" width="100%">
+  <img src="https://raw.githubusercontent.com/lucky-straight/sir-agent/main/docs/static/dag.png" alt="SIR DAG Example" width="100%">
 </p>
 
-🌐 For more details visit the [SIR website](https://tictacguy.github.io/SIRAgent/).
+🌐 For more details visit the [SIR website](https://lucky-straight.github.io/sir-agent/).
 
 ## Roadmap
 
@@ -799,7 +799,7 @@ The following features are under active development.
 
 ## Versioning
 
-Versions follow Semantic Versioning, with the rules for 0.x releases described in [API stability](https://github.com/tictacguy/SIRAgent/blob/main/docs/api-stability.md). That page also lists what counts as public API and how deprecations are announced. Every change is recorded in the [changelog](https://github.com/tictacguy/SIRAgent/blob/main/CHANGELOG.md).
+Versions follow Semantic Versioning, with the rules for 0.x releases described in [API stability](https://github.com/lucky-straight/sir-agent/blob/main/docs/api-stability.md). That page also lists what counts as public API and how deprecations are announced. Every change is recorded in the [changelog](https://github.com/lucky-straight/sir-agent/blob/main/CHANGELOG.md).
 
 ## License
 

@@ -1,6 +1,6 @@
 # SIR threat model
 
-This document describes what SIR trusts, where untrusted data enters, what the library does about it, and what is left to the application. It covers the `sir-agent` package: the runtime (`SIR`), self-healing, the evolutionary memory, compiled `.sirx` files, federation and the CLI. To report a problem, see [SECURITY.md](https://github.com/tictacguy/SIRAgent/blob/main/SECURITY.md).
+This document describes what SIR trusts, where untrusted data enters, what the library does about it, and what is left to the application. It covers the `sir-agent` package: the runtime (`SIR`), self-healing, the evolutionary memory, compiled `.sirx` files, federation and the CLI. To report a problem, see [SECURITY.md](https://github.com/lucky-straight/sir-agent/blob/main/SECURITY.md).
 
 ## How SIR runs a task
 

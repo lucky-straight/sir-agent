@@ -8,7 +8,7 @@ SIR-Agent is in early development (0.0.x). Security fixes go into the next relea
 
 Please do not open a public issue, pull request or discussion for a security problem.
 
-Report it privately through GitHub instead: open the [Security tab](https://github.com/tictacguy/SIRAgent/security) of this repository and choose **Report a vulnerability**. This opens a private advisory that only you and the maintainers can see.
+Report it privately through GitHub instead: open the [Security tab](https://github.com/lucky-straight/sir-agent/security) of this repository and choose **Report a vulnerability**. This opens a private advisory that only you and the maintainers can see.
 
 A useful report includes:
 
